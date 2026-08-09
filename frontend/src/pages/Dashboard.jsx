@@ -1,10 +1,8 @@
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 
 import MetricCard from "../components/MetricCard";
 import { useWebSocket } from "../hooks/useWebSocket";
 import { useDashboardStore } from "../store/dashboardStore";
-
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 function ServiceLiveTile({ service }) {
   const points = useDashboardStore((state) => state.liveMetrics[service.id] ?? []);
@@ -22,14 +20,6 @@ function ServiceLiveTile({ service }) {
 
 export default function Dashboard() {
   const services = useDashboardStore((state) => state.services);
-  const setServices = useDashboardStore((state) => state.setServices);
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/services`)
-      .then((res) => res.json())
-      .then(setServices)
-      .catch(() => {});
-  }, [setServices]);
 
   if (services.length === 0) {
     return <p className="text-neutral-500">No services yet. The local collector registers itself on startup.</p>;

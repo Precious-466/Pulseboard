@@ -7,7 +7,11 @@ export async function ingestMetric(payload) {
   const row = await Metric.create(payload);
 
   const timestampMs = new Date(payload.timestamp).getTime();
-  await writeMetric(payload.serviceId, payload, timestampMs);
+  try {
+    await writeMetric(payload.serviceId, payload, timestampMs);
+  } catch (err) {
+    console.error(`redis write failed for ${payload.serviceId}:`, err.message);
+  }
 
   await evaluateRules(payload);
 

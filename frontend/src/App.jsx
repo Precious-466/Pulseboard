@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import ServiceSidebar from "./components/ServiceSidebar";
@@ -6,8 +7,18 @@ import Alerts from "./pages/Alerts";
 import Dashboard from "./pages/Dashboard";
 import ServiceDetail from "./pages/ServiceDetail";
 
+const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+
 export default function App() {
   const services = useDashboardStore((state) => state.services);
+  const setServices = useDashboardStore((state) => state.setServices);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/api/services`)
+      .then((res) => res.json())
+      .then((data) => setServices(data.map((s) => ({ ...s, id: s._id }))))
+      .catch(() => {});
+  }, [setServices]);
 
   return (
     <div className="flex min-h-screen">

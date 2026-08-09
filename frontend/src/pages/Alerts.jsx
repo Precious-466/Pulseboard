@@ -36,7 +36,7 @@ export default function Alerts() {
           <ul className="space-y-2">
             {alertEvents.map((event) => (
               <li key={event.id} className="rounded border border-neutral-800 bg-neutral-900 p-3 text-sm">
-                <span className="text-critical font-medium">{event.service_id}</span>{" "}
+                <span className="text-critical font-medium">{event.serviceId}</span>{" "}
                 {event.metric} = {event.value} (threshold {event.threshold}) —{" "}
                 {new Date(event.triggeredAt).toLocaleString()}
               </li>
