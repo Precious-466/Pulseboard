@@ -7,7 +7,7 @@ const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export default function AlertRuleForm({ services, onCreated }) {
   const [form, setForm] = useState({
-    serviceId: services[0]?.id ?? "",
+    serviceId: services[0]?._id ?? "",
     metric: METRICS[0],
     operator: "gt",
     threshold: 80,

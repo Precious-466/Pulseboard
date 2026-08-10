@@ -6,6 +6,7 @@ export const useDashboardStore = create((set) => ({
   services: [],
   liveMetrics: {},
   alertEvents: [],
+  alertRules: [],
 
   setServices: (services) => set({ services }),
 
@@ -22,4 +23,9 @@ export const useDashboardStore = create((set) => ({
     })),
 
   setAlertEvents: (alertEvents) => set({ alertEvents }),
+
+  setAlertRules: (alertRules) => set({ alertRules }),
+  addAlertRule: (rule) => set((state) => ({ alertRules: [...state.alertRules, rule] })),
+  removeAlertRule: (ruleId) =>
+    set((state) => ({ alertRules: state.alertRules.filter((r) => r._id !== ruleId) })),
 }));
