@@ -1,3 +1,4 @@
+import { Cpu, Memory } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
 import LiveChart from "./LiveChart";
@@ -9,16 +10,28 @@ export default function MetricCard({ service, points }) {
   return (
     <Link
       to={`/services/${service.id}`}
-      className="block rounded-lg border border-neutral-800 bg-neutral-900 p-4 hover:border-neutral-700 transition-colors"
+      className="block rounded-lg border border-neutral-900 bg-surface p-4 shadow-card hover:border-neutral-800 hover:shadow-card-hover transition-all duration-200"
     >
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="font-medium">{service.name}</h3>
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="font-medium text-neutral-100">{service.name}</h3>
         <StatusBadge metric={latest} />
       </div>
 
-      <div className="grid grid-cols-2 gap-2 text-sm text-neutral-400 mb-3">
-        <div>CPU: <span className="text-neutral-200">{latest?.cpuPercent?.toFixed(1) ?? "--"}%</span></div>
-        <div>Mem: <span className="text-neutral-200">{latest?.memoryPercent?.toFixed(1) ?? "--"}%</span></div>
+      <div className="grid grid-cols-2 gap-3 text-sm text-neutral-400 mb-4">
+        <div className="flex items-center gap-1.5">
+          <Cpu size={14} />
+          CPU
+          <span className="ml-auto font-mono text-neutral-100">
+            {latest?.cpuPercent?.toFixed(1) ?? "--"}%
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Memory size={14} />
+          Mem
+          <span className="ml-auto font-mono text-neutral-100">
+            {latest?.memoryPercent?.toFixed(1) ?? "--"}%
+          </span>
+        </div>
       </div>
 
       <LiveChart data={points} dataKey="cpuPercent" color="#22c55e" />

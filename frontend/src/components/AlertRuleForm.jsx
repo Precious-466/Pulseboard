@@ -1,9 +1,14 @@
+import { Plus } from "@phosphor-icons/react";
 import { useState } from "react";
 
 const METRICS = ["cpuPercent", "memoryPercent", "errorRate", "requestLatencyMs"];
 const OPERATORS = ["gt", "lt", "gte", "lte"];
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+
+const selectClass =
+  "w-full bg-neutral-950 border border-neutral-800 rounded-md px-2.5 py-1.5 text-sm text-neutral-200 focus:border-accent transition-colors";
+const labelClass = "block text-xs font-medium text-neutral-500 mb-1";
 
 export default function AlertRuleForm({ services, onCreated }) {
   const [form, setForm] = useState({
@@ -41,57 +46,80 @@ export default function AlertRuleForm({ services, onCreated }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 rounded-lg border border-neutral-900 bg-surface p-4 shadow-card"
+    >
       <div className="grid grid-cols-2 gap-3">
-        <select className="bg-neutral-800 rounded px-2 py-1.5 text-sm" value={form.serviceId} onChange={update("serviceId")}>
-          {services.map((s) => (
-            <option key={s.id} value={s.id}>{s.name}</option>
-          ))}
-        </select>
+        <div>
+          <label className={labelClass} htmlFor="rule-service">Service</label>
+          <select id="rule-service" className={selectClass} value={form.serviceId} onChange={update("serviceId")}>
+            {services.map((s) => (
+              <option key={s.id} value={s.id}>{s.name}</option>
+            ))}
+          </select>
+        </div>
 
-        <select className="bg-neutral-800 rounded px-2 py-1.5 text-sm" value={form.metric} onChange={update("metric")}>
-          {METRICS.map((m) => (
-            <option key={m} value={m}>{m}</option>
-          ))}
-        </select>
+        <div>
+          <label className={labelClass} htmlFor="rule-metric">Metric</label>
+          <select id="rule-metric" className={selectClass} value={form.metric} onChange={update("metric")}>
+            {METRICS.map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
+        </div>
 
-        <select className="bg-neutral-800 rounded px-2 py-1.5 text-sm" value={form.operator} onChange={update("operator")}>
-          {OPERATORS.map((op) => (
-            <option key={op} value={op}>{op}</option>
-          ))}
-        </select>
+        <div>
+          <label className={labelClass} htmlFor="rule-operator">Condition</label>
+          <select id="rule-operator" className={selectClass} value={form.operator} onChange={update("operator")}>
+            {OPERATORS.map((op) => (
+              <option key={op} value={op}>{op}</option>
+            ))}
+          </select>
+        </div>
 
-        <input
-          type="number"
-          className="bg-neutral-800 rounded px-2 py-1.5 text-sm"
-          value={form.threshold}
-          onChange={update("threshold")}
-          placeholder="threshold"
-        />
+        <div>
+          <label className={labelClass} htmlFor="rule-threshold">Threshold</label>
+          <input
+            id="rule-threshold"
+            type="number"
+            className={`${selectClass} font-mono`}
+            value={form.threshold}
+            onChange={update("threshold")}
+          />
+        </div>
 
-        <input
-          className="bg-neutral-800 rounded px-2 py-1.5 text-sm col-span-2"
-          value={form.webhookUrl}
-          onChange={update("webhookUrl")}
-          placeholder="webhook url"
-          required
-        />
+        <div className="col-span-2">
+          <label className={labelClass} htmlFor="rule-webhook">Webhook URL</label>
+          <input
+            id="rule-webhook"
+            className={selectClass}
+            value={form.webhookUrl}
+            onChange={update("webhookUrl")}
+            placeholder="https://discord.com/api/webhooks/…"
+            required
+          />
+        </div>
 
-        <input
-          type="number"
-          className="bg-neutral-800 rounded px-2 py-1.5 text-sm"
-          value={form.cooldownMinutes}
-          onChange={update("cooldownMinutes")}
-          placeholder="cooldown (min)"
-        />
+        <div>
+          <label className={labelClass} htmlFor="rule-cooldown">Cooldown (min)</label>
+          <input
+            id="rule-cooldown"
+            type="number"
+            className={`${selectClass} font-mono`}
+            value={form.cooldownMinutes}
+            onChange={update("cooldownMinutes")}
+          />
+        </div>
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="rounded bg-healthy/20 text-healthy border border-healthy/40 px-3 py-1.5 text-sm hover:bg-healthy/30 disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 rounded-md bg-accent/15 text-accent border border-accent/30 px-3 py-1.5 text-sm font-medium hover:bg-accent/25 disabled:opacity-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
-        {submitting ? "Creating..." : "Create rule"}
+        <Plus weight="bold" size={14} />
+        {submitting ? "Creating…" : "Create rule"}
       </button>
     </form>
   );

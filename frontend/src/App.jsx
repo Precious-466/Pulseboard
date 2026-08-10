@@ -21,9 +21,9 @@ export default function App() {
   }, [setServices]);
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-neutral-950">
       <ServiceSidebar services={services} />
-      <main className="flex-1 p-6">
+      <main className="flex-1 p-6 lg:p-8 max-w-7xl">
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
