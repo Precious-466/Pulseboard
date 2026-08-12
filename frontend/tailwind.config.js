@@ -19,7 +19,7 @@ export default {
         "card-hover": "0 4px 16px rgba(0,0,0,0.5)",
       },
       keyframes: {
-        pulse-dot: {
+        "pulse-dot": {
           "0%, 100%": { opacity: 1 },
           "50%": { opacity: 0.4 },
         },
