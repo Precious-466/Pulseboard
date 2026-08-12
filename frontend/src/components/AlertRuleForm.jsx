@@ -7,8 +7,8 @@ const OPERATORS = ["gt", "lt", "gte", "lte"];
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 const selectClass =
-  "w-full bg-neutral-950 border border-neutral-800 rounded-md px-2.5 py-1.5 text-sm text-neutral-200 focus:border-accent transition-colors";
-const labelClass = "block text-xs font-medium text-neutral-500 mb-1";
+  "w-full bg-void border border-steel-line rounded-md px-2.5 py-1.5 text-sm text-paper focus:border-healthy transition-colors";
+const labelClass = "block text-xs font-semibold uppercase tracking-wide text-muted mb-1";
 
 export default function AlertRuleForm({ services, onCreated }) {
   const [form, setForm] = useState({
@@ -48,7 +48,7 @@ export default function AlertRuleForm({ services, onCreated }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-lg border border-neutral-900 bg-surface p-4 shadow-card"
+      className="space-y-4 rounded-md border border-steel-line bg-steel p-4 shadow-card"
     >
       <div className="grid grid-cols-2 gap-3">
         <div>
@@ -116,7 +116,7 @@ export default function AlertRuleForm({ services, onCreated }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-1.5 rounded-md bg-accent/15 text-accent border border-accent/30 px-3 py-1.5 text-sm font-medium hover:bg-accent/25 disabled:opacity-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-1.5 rounded-md bg-healthy/15 text-healthy border border-healthy/30 px-3 py-1.5 text-sm font-semibold uppercase tracking-wide hover:bg-healthy/25 disabled:opacity-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
         <Plus weight="bold" size={14} />
         {submitting ? "Creating…" : "Create rule"}

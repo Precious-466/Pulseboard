@@ -21,7 +21,7 @@ export default function App() {
   }, [setServices]);
 
   return (
-    <div className="flex min-h-screen bg-neutral-950">
+    <div className="flex min-h-screen bg-void">
       <ServiceSidebar services={services} />
       <main className="flex-1 p-6 lg:p-8 max-w-7xl">
         <Routes>

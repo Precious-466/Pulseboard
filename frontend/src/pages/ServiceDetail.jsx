@@ -28,32 +28,32 @@ export default function ServiceDetail() {
       <div>
         <Link
           to="/"
-          className="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-neutral-300 transition-colors mb-2"
+          className="inline-flex items-center gap-1 text-xs font-mono text-muted hover:text-paper transition-colors mb-2"
         >
           <ArrowLeft size={12} />
           Dashboard
         </Link>
         <div className="flex items-center gap-3">
-          <h1 className="text-lg font-semibold text-neutral-100">{serviceId}</h1>
+          <h1 className="text-xl font-bold uppercase tracking-wide text-paper">{serviceId}</h1>
           <StatusBadge metric={latest} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-neutral-900 bg-surface p-4 shadow-card">
-          <LiveChart data={points} dataKey="cpuPercent" color="#22c55e" label="CPU %" />
+        <div className="rounded-md border border-steel-line bg-steel p-4 shadow-card">
+          <LiveChart data={points} dataKey="cpuPercent" color="#2CFF8F" label="CPU %" />
         </div>
-        <div className="rounded-lg border border-neutral-900 bg-surface p-4 shadow-card">
-          <LiveChart data={points} dataKey="memoryPercent" color="#3b82f6" label="Memory %" />
+        <div className="rounded-md border border-steel-line bg-steel p-4 shadow-card">
+          <LiveChart data={points} dataKey="memoryPercent" color="#3DD6F5" label="Memory %" />
         </div>
         {points.some((p) => p.requestLatencyMs != null) && (
-          <div className="rounded-lg border border-neutral-900 bg-surface p-4 shadow-card">
-            <LiveChart data={points} dataKey="requestLatencyMs" color="#a855f7" label="Latency (ms)" />
+          <div className="rounded-md border border-steel-line bg-steel p-4 shadow-card">
+            <LiveChart data={points} dataKey="requestLatencyMs" color="#FFB627" label="Latency (ms)" />
           </div>
         )}
         {points.some((p) => p.errorRate != null) && (
-          <div className="rounded-lg border border-neutral-900 bg-surface p-4 shadow-card">
-            <LiveChart data={points} dataKey="errorRate" color="#ef4444" label="Error rate" />
+          <div className="rounded-md border border-steel-line bg-steel p-4 shadow-card">
+            <LiveChart data={points} dataKey="errorRate" color="#FF3B4E" label="Error rate" />
           </div>
         )}
       </div>

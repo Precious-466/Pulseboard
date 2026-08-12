@@ -1,7 +1,7 @@
-import { CircleNotch } from "@phosphor-icons/react";
 import { useCallback } from "react";
 
 import MetricCard from "../components/MetricCard";
+import PulseMark from "../components/PulseMark";
 import { useWebSocket } from "../hooks/useWebSocket";
 import { useDashboardStore } from "../store/dashboardStore";
 
@@ -25,8 +25,8 @@ export default function Dashboard() {
   if (services.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
-        <CircleNotch size={28} className="animate-spin text-neutral-700" />
-        <p className="text-neutral-500 text-sm max-w-xs">
+        <PulseMark size={40} />
+        <p className="text-muted text-sm max-w-xs font-mono">
           No services yet. The local collector registers itself on startup.
         </p>
       </div>
@@ -35,7 +35,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="text-lg font-semibold text-neutral-100 mb-4">Dashboard</h1>
+      <h1 className="text-xl font-bold uppercase tracking-wide text-paper mb-4">Dashboard</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {services.map((service) => (
           <ServiceLiveTile key={service.id} service={service} />
