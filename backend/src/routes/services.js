@@ -9,9 +9,14 @@ router.get("/", async (_req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const { id, name } = req.body;
+  const { id, name, url } = req.body;
   if (!id || !name) {
     return res.status(422).json({ detail: "id and name are required" });
+  }
+  if (url && !(URL.canParse(url) && /^https?:/i.test(url))) {
+    return res
+      .status(422)
+      .json({ details: "url must start with http:// or https://" });
   }
 
   const existing = await Service.findById(id);
@@ -26,7 +31,9 @@ router.post("/", async (req, res) => {
 router.delete("/:serviceId", async (req, res) => {
   const row = await Service.findByIdAndDelete(req.params.serviceId);
   if (!row) {
-    return res.status(404).json({ detail: `service '${req.params.serviceId}' not found` });
+    return res
+      .status(404)
+      .json({ detail: `service '${req.params.serviceId}' not found` });
   }
   res.status(204).end();
 });
