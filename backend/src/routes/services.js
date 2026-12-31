@@ -24,7 +24,7 @@ router.post("/", async (req, res) => {
     return res.status(409).json({ detail: `service '${id}' already exists` });
   }
 
-  const row = await Service.create({ _id: id, name });
+  const row = await Service.create({ _id: id, name, url });
   res.status(201).json(row);
 });
 
