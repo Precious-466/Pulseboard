@@ -16,7 +16,7 @@ router.post("/", async (req, res) => {
   if (url && !(URL.canParse(url) && /^https?:/i.test(url))) {
     return res
       .status(422)
-      .json({ details: "url must start with http:// or https://" });
+      .json({ detail: "url must start with http:// or https://" });
   }
 
   const existing = await Service.findById(id);

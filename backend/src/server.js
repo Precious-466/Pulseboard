@@ -8,6 +8,7 @@ import { router as alertsRouter } from "./routes/alerts.js";
 import { router as metricsRouter } from "./routes/metrics.js";
 import { router as servicesRouter } from "./routes/services.js";
 import * as collector from "./services/collector.js";
+import * as uptimeChecker from "./services/uptimeChecker.js";
 import { attachWebSocketServer } from "./ws.js";
 
 const app = express();
@@ -25,6 +26,7 @@ attachWebSocketServer(server);
 
 await connectMongo();
 await collector.start();
+uptimeChecker.start();
 
 server.listen(config.port, () => {
   console.log(`pulseboard backend listening on :${config.port}`);
@@ -32,5 +34,6 @@ server.listen(config.port, () => {
 
 process.on("SIGTERM", () => {
   collector.stop();
+  uptimeChecker.stop();
   server.close(() => process.exit(0));
 });
