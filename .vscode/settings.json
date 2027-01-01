@@ -1,0 +1,7 @@
+{
+  "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "off" },
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "javascript.suggest.autoImports": true,
+  "javascript.updateImportsOnFileMove.enabled": "always"
+}
