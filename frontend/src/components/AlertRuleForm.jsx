@@ -1,14 +1,20 @@
 import { Plus } from "@phosphor-icons/react";
 import { useState } from "react";
 
-const METRICS = ["cpuPercent", "memoryPercent", "errorRate", "requestLatencyMs"];
+const METRICS = [
+  "cpuPercent",
+  "memoryPercent",
+  "errorRate",
+  "requestLatencyMs",
+];
 const OPERATORS = ["gt", "lt", "gte", "lte"];
 
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
 const selectClass =
   "w-full bg-void border border-steel-line rounded-md px-2.5 py-1.5 text-sm text-paper focus:border-healthy transition-colors";
-const labelClass = "block text-xs font-semibold uppercase tracking-wide text-muted mb-1";
+const labelClass =
+  "block text-xs font-semibold uppercase tracking-wide text-muted mb-1";
 
 export default function AlertRuleForm({ services, onCreated }) {
   const [form, setForm] = useState({
@@ -52,34 +58,63 @@ export default function AlertRuleForm({ services, onCreated }) {
     >
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className={labelClass} htmlFor="rule-service">Service</label>
-          <select id="rule-service" className={selectClass} value={form.serviceId} onChange={update("serviceId")}>
+          <label className={labelClass} htmlFor="rule-service">
+            Service
+          </label>
+          <select
+            id="rule-service"
+            className={selectClass}
+            value={form.serviceId}
+            onChange={update("serviceId")}
+          >
             {services.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
             ))}
           </select>
         </div>
 
         <div>
-          <label className={labelClass} htmlFor="rule-metric">Metric</label>
-          <select id="rule-metric" className={selectClass} value={form.metric} onChange={update("metric")}>
+          <label className={labelClass} htmlFor="rule-metric">
+            Metric
+          </label>
+          <select
+            id="rule-metric"
+            className={selectClass}
+            value={form.metric}
+            onChange={update("metric")}
+          >
             {METRICS.map((m) => (
-              <option key={m} value={m}>{m}</option>
+              <option key={m} value={m}>
+                {m}
+              </option>
             ))}
           </select>
         </div>
 
         <div>
-          <label className={labelClass} htmlFor="rule-operator">Condition</label>
-          <select id="rule-operator" className={selectClass} value={form.operator} onChange={update("operator")}>
+          <label className={labelClass} htmlFor="rule-operator">
+            Condition
+          </label>
+          <select
+            id="rule-operator"
+            className={selectClass}
+            value={form.operator}
+            onChange={update("operator")}
+          >
             {OPERATORS.map((op) => (
-              <option key={op} value={op}>{op}</option>
+              <option key={op} value={op}>
+                {op}
+              </option>
             ))}
           </select>
         </div>
 
         <div>
-          <label className={labelClass} htmlFor="rule-threshold">Threshold</label>
+          <label className={labelClass} htmlFor="rule-threshold">
+            Threshold
+          </label>
           <input
             id="rule-threshold"
             type="number"
@@ -90,7 +125,9 @@ export default function AlertRuleForm({ services, onCreated }) {
         </div>
 
         <div className="col-span-2">
-          <label className={labelClass} htmlFor="rule-webhook">Webhook URL</label>
+          <label className={labelClass} htmlFor="rule-webhook">
+            Webhook URL
+          </label>
           <input
             id="rule-webhook"
             className={selectClass}
@@ -102,7 +139,9 @@ export default function AlertRuleForm({ services, onCreated }) {
         </div>
 
         <div>
-          <label className={labelClass} htmlFor="rule-cooldown">Cooldown (min)</label>
+          <label className={labelClass} htmlFor="rule-cooldown">
+            Cooldown (min)
+          </label>
           <input
             id="rule-cooldown"
             type="number"

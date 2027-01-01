@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 import { useDashboardStore } from "../store/dashboardStore";
 
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
 export function useMetrics(serviceId, minutes = 60) {
   const setHistory = useDashboardStore((state) => state.setHistory);

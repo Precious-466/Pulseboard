@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import AlertRuleForm from "../components/AlertRuleForm";
 import { useDashboardStore } from "../store/dashboardStore";
 
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
 export default function Alerts() {
   const services = useDashboardStore((state) => state.services);

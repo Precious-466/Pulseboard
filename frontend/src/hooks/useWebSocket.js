@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const WS_BASE = import.meta.env.VITE_WS_URL ?? "ws://localhost:8000";
+const WS_PROTOCOL = window.location.protocol === "https:" ? "wss" : "ws";
+const WS_BASE = import.meta.env.VITE_WS_URL ?? `${WS_PROTOCOL}://${window.location.host}`;
 const RECONNECT_DELAY_MS = 2000;
 
 export function useWebSocket(serviceId, onMessage) {
