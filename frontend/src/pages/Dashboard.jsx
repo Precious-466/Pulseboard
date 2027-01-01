@@ -1,7 +1,9 @@
 import { useCallback } from "react";
 
+import AddWebsiteForm from "../components/AddWebsiteForm";
 import MetricCard from "../components/MetricCard";
 import PulseMark from "../components/PulseMark";
+import { useMetrics } from "../hooks/useMetrics";
 import { useWebSocket } from "../hooks/useWebSocket";
 import { useDashboardStore } from "../store/dashboardStore";
 
@@ -14,6 +16,7 @@ function ServiceLiveTile({ service }) {
     [service.id, pushMetric]
   );
 
+  useMetrics(service.id, 60);
   useWebSocket(service.id, handleMessage);
 
   return <MetricCard service={service} points={points} />;
@@ -36,6 +39,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1 className="text-xl font-bold uppercase tracking-wide text-paper mb-4">Dashboard</h1>
+      <AddWebsiteForm />
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {services.map((service) => (
           <ServiceLiveTile key={service.id} service={service} />
