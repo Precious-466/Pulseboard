@@ -1,9 +1,17 @@
-import { Check, Question, Warning, WarningOctagon } from "@phosphor-icons/react";
+import {
+  Check,
+  Question,
+  Warning,
+  WarningOctagon,
+} from "@phosphor-icons/react";
 
 const THRESHOLDS = { warning: 70, critical: 90 };
 
 export function deriveStatus(metric) {
   if (!metric) return "UNKNOWN";
+  if (metric.cpuPercent == null && metric.errorRate != null) {
+    return metric.errorRate > 0 ? "CRITICAL" : "HEALTHY";
+  }
   const worst = Math.max(metric.cpuPercent ?? 0, metric.memoryPercent ?? 0);
   if (worst >= THRESHOLDS.critical) return "CRITICAL";
   if (worst >= THRESHOLDS.warning) return "WARNING";
@@ -18,10 +26,22 @@ export const STATUS_HEX = {
 };
 
 const CONFIG = {
-  HEALTHY: { style: "bg-healthy/15 text-healthy border-healthy/30", icon: Check },
-  WARNING: { style: "bg-warning/15 text-warning border-warning/30", icon: Warning },
-  CRITICAL: { style: "bg-critical/15 text-critical border-critical/30", icon: WarningOctagon },
-  UNKNOWN: { style: "bg-steel-line/50 text-muted border-steel-line", icon: Question },
+  HEALTHY: {
+    style: "bg-healthy/15 text-healthy border-healthy/30",
+    icon: Check,
+  },
+  WARNING: {
+    style: "bg-warning/15 text-warning border-warning/30",
+    icon: Warning,
+  },
+  CRITICAL: {
+    style: "bg-critical/15 text-critical border-critical/30",
+    icon: WarningOctagon,
+  },
+  UNKNOWN: {
+    style: "bg-steel-line/50 text-muted border-steel-line",
+    icon: Question,
+  },
 };
 
 export default function StatusBadge({ metric }) {
